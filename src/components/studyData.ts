@@ -5,7 +5,7 @@ export const studies = {
   "runbook-desk": {
     title: "Runbook Desk",
     subtitle: "Support cases with a review trail.",
-    revision: "ac3f6e8",
+    revision: "5a3d085",
     stack: "React · TypeScript · FastAPI · PostgreSQL",
     live: "https://runbook.artemislab.co.uk/",
     source: "https://github.com/s7a7ic-37/runbook-desk",
@@ -17,16 +17,16 @@ export const studies = {
       {title: "Recover an interrupted save", text: "Each new case gets a retry key scoped to its browser workspace. Retrying unchanged details finds the saved case; reuse with different input is rejected.", path: "frontend/src/App.tsx"},
       {title: "Keep the review history", text: "The handoff includes each decision and the reply as it looked at that time.", path: "frontend/src/report.ts"},
     ],
-    proof: "PostgreSQL tests cover repeat saves, stale reviews, workspace isolation and deletion. Two-tab browser checks verify that a stale review preserves the local edit and the already recorded decision.",
+    proof: "On the hosted site, phone and desktop checks saved a fictional review, reloaded it from history, verified the downloaded handoff and deleted the test case. PostgreSQL tests cover repeat saves, stale reviews and workspace isolation.",
     checks: [
       {label: "Database retry tests", path: "tests/test_creation_retries.py"},
       {label: "Review and deletion tests", path: "tests/test_workflow.py"},
       {label: "Handoff snapshot tests", path: "frontend/tests/report.test.ts"},
-      {label: "CI run with Docker build", path: "https://github.com/s7a7ic-37/runbook-desk/actions/runs/44929722511"},
+      {label: "CI run with Docker build", path: "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46098129841"},
       {label: "API routes", path: "server/main.py"},
     ],
     demo: "Open the worked example and expand a procedure below a suggested check. When the case server connects, you can edit a reply, record a review and download the handoff.",
-    limits: "Examples are fictional and browser workspaces are anonymous, not user accounts. OpenAI support is implemented, but real model calls are disabled. Free hosting may take time to start.",
+    limits: "Examples are fictional and workspaces belong to the current browser. Real model calls are disabled. The free backend can pause between visits. The read-only example is available while it connects.",
     contribution: "Personal project. The review, save and recovery flows are covered by tests and hosted checks.",
   },
   "pure-news": {

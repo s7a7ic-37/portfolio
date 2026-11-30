@@ -1,6 +1,22 @@
 import {test, expect} from "@playwright/test";
 
+const projectCount = 19;
+
 const evidenceLinks = {
+  "offline-work-orders": [
+    ["Offline and sync tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/553183f/tests/flow.spec.js"],
+    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/553183f/tests/upgrade.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46100138327"],
+  ],
+  "data-quality-gate": [
+    ["Validation and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/937bf69/test/gate.test.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46327765264"],
+  ],
+  "dispatch-planner": [
+    ["Scheduling tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/84e8fce/tests/planner.test.js"],
+    ["Browser tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/84e8fce/tests/flow.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/dispatch-planner/actions/runs/46327869597"],
+  ],
   "schema-rollout-lab": [
     ["Rollout tests ↗", "https://github.com/s7a7ic-37/schema-rollout-lab/blob/986f60c/tests/rollout.test.mjs"],
     ["PostgreSQL CI run ↗", "https://github.com/s7a7ic-37/schema-rollout-lab/actions/runs/46097680505"],
@@ -20,8 +36,8 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/trace-timeline/actions/runs/46096045854"],
   ],
   "depot-booking": [
-    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/978ec50/tests/booking.test.mjs"],
-    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/978ec50/web/tests/booking.spec.js"],
+    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/tests/booking.test.mjs"],
+    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/web/tests/booking.spec.js"],
     ["PostgreSQL browser check ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/web/tests/live-booking.mjs"],
     ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46095713716"],
   ],
@@ -44,11 +60,11 @@ const evidenceLinks = {
     ["CI gate verification ↗", "https://github.com/s7a7ic-37/release-check/actions/runs/46098816571"],
   ],
   "runbook-desk": [
-    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/ac3f6e8/tests/test_creation_retries.py"],
-    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/ac3f6e8/tests/test_workflow.py"],
-    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/ac3f6e8/frontend/tests/report.test.ts"],
-    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/44929722511"],
-    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/ac3f6e8/server/main.py"],
+    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/tests/test_creation_retries.py"],
+    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/tests/test_workflow.py"],
+    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/frontend/tests/report.test.ts"],
+    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46098129841"],
+    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/server/main.py"],
   ],
   "pure-news": [
     ["Browser search and browsing tests ↗", "https://github.com/s7a7ic-37/pure-news/blob/d6538ca/tests/browser/browsing.spec.js"],
@@ -87,6 +103,9 @@ const evidenceLinks = {
 };
 
 for (const [slug, title] of [
+  ["offline-work-orders", "Offline Work Orders"],
+  ["data-quality-gate", "Data Quality Gate"],
+  ["dispatch-planner", "Dispatch Planner"],
   ["runbook-desk", "Runbook Desk"],
   ["pure-news", "Pure News"],
   ["depot-booking", "Depot Booking"],
@@ -119,7 +138,7 @@ for (const [slug, title] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
     await page.getByRole("link", {name: "All projects", exact: false}).first().click();
-    await expect(page.locator("#projects .project-card")).toHaveCount(16);
+    await expect(page.locator("#projects .project-card")).toHaveCount(projectCount);
     await expect(page.locator(`a[href="/case-studies/${slug}/"]`)).toBeVisible();
   });
   test(`${title} skip link reaches the main content with a keyboard`, async ({page, browserName}) => {
@@ -135,10 +154,14 @@ for (const [slug, title] of [
 
 test("published project cards link to their demos and source", async ({page}) => {
   await page.goto("/#projects");
+  await expect(page.locator(".project-card h3").first()).toHaveText("Offline Work Orders");
   for (const [name, host, repo, label] of [
+    ["Offline Work Orders", "work-orders", "offline-work-orders", "Open project"],
+    ["Data Quality Gate", "data-quality", "data-quality-gate", "Open project"],
+    ["Dispatch Planner", "dispatch", "dispatch-planner", "Open project"],
     ["River Data Monitor", "river", "river-data-monitor", "Open project"],
     ["Access Review Lab", "access-review", "access-review-lab", "Open project"],
-    ["Depot Booking", "depot", "depot-booking", "Browser demo"],
+    ["Depot Booking", "depot-live", "depot-booking", "Open project"],
     ["Webhook Delivery Lab", "webhooks", "webhook-delivery-lab", "Open project"],
     ["Trace Timeline", "traces", "trace-timeline", "Open project"],
     ["Query Plan Lab", "plans", "query-plan-lab", "Open project"],
@@ -162,12 +185,12 @@ test("project filters keep short lists accessible on a phone", async ({page}) =>
   await page.goto("/#projects");
   const filters = page.getByRole("group", {name: "Filter projects"});
   const cards = page.locator(".project-card");
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(projectCount);
   for (const [filter, count, example] of [
-    ["Data", 4, "River Data Monitor"],
-    ["Applications", 5, "Depot Booking"],
+    ["Data", 5, "Data Quality Gate"],
+    ["Applications", 7, "Dispatch Planner"],
     ["Developer tools", 7, "Schema Rollout Lab"],
-    ["All", 16, "Pure News"],
+    ["All", projectCount, "Pure News"],
   ]) {
     const button = filters.getByRole("button", {name: filter, exact: true});
     await button.click();
@@ -201,7 +224,7 @@ test("a chosen project filter survives refresh and opening a case study", async 
 
   await filters.getByRole("button", {name: "All", exact: true}).click();
   expect(new URL(page.url()).searchParams.has("projects")).toBe(false);
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(projectCount);
   await page.goto("/?projects=unknown#projects");
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(projectCount);
 });

@@ -8,7 +8,10 @@ import stockPreview from "../assets/photos/project-stockroom.jpg";
 import gridPreview from "../assets/photos/project-grid.png";
 import runbookPreview from "../assets/photos/project-runbook.png";
 import riverPreview from "../assets/photos/project-river.webp";
-import depotPreview from "../assets/photos/project-depot.webp";
+import depotPreview from "../assets/photos/project-depot-live.png";
+import workOrdersPreview from "../assets/photos/project-offline-work-orders.png";
+import dataQualityPreview from "../assets/photos/project-data-quality.png";
+import dispatchPreview from "../assets/photos/project-dispatch.png";
 import webhookPreview from "../assets/photos/project-webhooks.webp";
 import searchPreview from "../assets/photos/project-search.webp";
 import releasePreview from "../assets/photos/project-release.webp";
@@ -18,10 +21,12 @@ import accessPreview from "../assets/photos/project-access-review.png";
 import schemaPreview from "../assets/photos/project-schema-rollout.png";
 
 const projects = [
-  { name: "Runbook Desk", group: "Applications", stack: ["FastAPI", "TypeScript", "PostgreSQL"], preview: runbookPreview, live: "https://runbook.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/runbook-desk" },
-  { name: "Pure News", group: "Applications", stack: ["React", "Express", "PostgreSQL"], preview: newsPreview, live: "https://news.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/pure-news", api: "https://github.com/s7a7ic-37/pure-news-api" },
-  { name: "Depot Booking", group: "Applications", stack: ["React", "ASP.NET Core", "PostgreSQL"], preview: depotPreview, live: "https://depot.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/depot-booking", demo: true },
+  { name: "Offline Work Orders", group: "Applications", stack: ["Service Worker", "IndexedDB", "SQLite"], preview: workOrdersPreview, live: "https://work-orders.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/offline-work-orders" },
+  { name: "Depot Booking", group: "Applications", stack: ["React", "ASP.NET Core", "PostgreSQL"], preview: depotPreview, live: "https://depot-live.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/depot-booking" },
   { name: "River Data Monitor", group: "Data", stack: ["Python", "SQL", "DuckDB"], preview: riverPreview, live: "https://river.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/river-data-monitor" },
+  { name: "Data Quality Gate", group: "Data", stack: ["JavaScript", "Node.js", "GitHub Actions"], preview: dataQualityPreview, live: "https://data-quality.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/data-quality-gate" },
+  { name: "Dispatch Planner", group: "Applications", stack: ["JavaScript", "Scheduling", "Playwright"], preview: dispatchPreview, live: "https://dispatch.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/dispatch-planner" },
+  { name: "Runbook Desk", group: "Applications", stack: ["FastAPI", "TypeScript", "PostgreSQL"], preview: runbookPreview, live: "https://runbook.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/runbook-desk" },
   { name: "Access Review Lab", group: "Developer tools", stack: ["JavaScript", "Policy evaluation", "Playwright"], preview: accessPreview, live: "https://access-review.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/access-review-lab" },
   { name: "Webhook Delivery Lab", group: "Developer tools", stack: ["TypeScript", "Queues", "Unit tests"], preview: webhookPreview, live: "https://webhooks.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/webhook-delivery-lab" },
   { name: "Trace Timeline", group: "Developer tools", stack: ["TypeScript", "OpenTelemetry", "File API"], preview: tracePreview, live: "https://traces.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/trace-timeline" },
@@ -31,6 +36,7 @@ const projects = [
   { name: "Release Check", group: "Developer tools", stack: ["Playwright", "JavaScript", "GitHub Actions"], preview: releasePreview, live: "https://release.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/release-check" },
   { name: "Grid Demand Lab", group: "Data", stack: ["Python", "LightGBM", "NESO data"], preview: gridPreview, live: "https://grid.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/grid-demand-lab" },
   { name: "OpsLens", group: "Data", stack: ["Python", "DuckDB", "scikit-learn"], preview: opsPreview, live: "https://opslens.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/ops-lens" },
+  { name: "Pure News", group: "Applications", stack: ["React", "Express", "PostgreSQL"], preview: newsPreview, live: "https://news.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/pure-news", api: "https://github.com/s7a7ic-37/pure-news-api" },
   { name: "Ready, Jet Set, Go!", group: "Applications", stack: ["Next.js", "TypeScript", "Firebase"], preview: travelPreview, live: "https://travel.artemislab.co.uk/demo/", source: "https://github.com/s7a7ic-37/travel-planner" },
   { name: "Stockroom Reconcile", group: "Applications", stack: ["JavaScript", "CSV"], preview: stockPreview, live: "/tools/stockroom-reconciliation/", source: "https://github.com/s7a7ic-37/portfolio/tree/main/public/tools/stockroom-reconciliation" },
   { name: "Contract Check", group: "Developer tools", stack: ["JavaScript", "JSON"], preview: contractPreview, live: "/tools/api-contract-checker/", source: "https://github.com/s7a7ic-37/portfolio/tree/main/public/tools/api-contract-checker" },
@@ -67,7 +73,7 @@ export default function Projects() {
               <a className="project-art" href={project.live} aria-label={`Open ${project.name}`}><img src={project.preview} width="900" height="633" loading="lazy" alt={`${project.name} interface`} /></a>
               <h3>{project.name}</h3>
               <div className="project-tags">{project.stack.map(tool => <span key={tool}>{tool}</span>)}</div>
-              <div className="project-links"><a href={project.live}>{project.demo ? "Browser demo" : "Open project"} ↗</a><a href={project.source}>Source ↗</a>{project.api && <a href={project.api}>API ↗</a>}{caseStudies[project.name] && <a href={caseStudies[project.name]}>Case study ↗</a>}</div>
+              <div className="project-links"><a href={project.live}>Open project ↗</a><a href={project.source}>Source ↗</a>{project.api && <a href={project.api}>API ↗</a>}{caseStudies[project.name] && <a href={caseStudies[project.name]}>Case study ↗</a>}</div>
             </article>
           ))}
         </div>

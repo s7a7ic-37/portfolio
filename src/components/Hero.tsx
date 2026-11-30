@@ -1,5 +1,5 @@
 import styles from "./Hero.module.css";
-import runbookPreview from "../assets/photos/project-runbook.png";
+import workOrdersPreview from "../assets/photos/project-offline-work-orders.png";
 import opsPreview from "../assets/photos/project-opslens.webp";
 
 export default function Hero() {
@@ -16,8 +16,8 @@ export default function Hero() {
         </div>
         <div className={styles.showcase} role="group" aria-label="Selected project previews">
           <figure className={styles.mainPreview}>
-            <img src={runbookPreview} alt="Runbook Desk support case and review screen" />
-            <figcaption>Runbook Desk</figcaption>
+            <img src={workOrdersPreview} alt="Offline Work Orders with a pending edit" />
+            <figcaption>Offline Work Orders</figcaption>
           </figure>
           <figure className={styles.sidePreview}>
             <img src={opsPreview} alt="OpsLens retail demand dashboard" />

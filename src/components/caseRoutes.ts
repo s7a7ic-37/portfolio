@@ -1,6 +1,9 @@
 import type { CaseStudyKey } from "./studyData";
 
 export const caseStudies: Record<string, `/case-studies/${CaseStudyKey}/`> = {
+  "Offline Work Orders": "/case-studies/offline-work-orders/",
+  "Data Quality Gate": "/case-studies/data-quality-gate/",
+  "Dispatch Planner": "/case-studies/dispatch-planner/",
   "Depot Booking": "/case-studies/depot-booking/",
   "River Data Monitor": "/case-studies/river-data-monitor/",
   "Access Review Lab": "/case-studies/access-review-lab/",
