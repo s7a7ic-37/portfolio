@@ -10,8 +10,8 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46332181567"],
   ],
   "data-quality-gate": [
-    ["Validation and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/ab57ac9/test/gate.test.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46459793356"],
+    ["Validation, comparison and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/500c81d/test/gate.test.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46467104808"],
   ],
   "dispatch-planner": [
     ["Scheduling tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/fbde4b4/tests/planner.test.js"],
