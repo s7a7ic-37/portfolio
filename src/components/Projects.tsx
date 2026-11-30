@@ -26,7 +26,7 @@ const projects = [
   { name: "River Data Monitor", group: "Data", stack: ["Python", "SQL", "DuckDB"], preview: riverPreview, live: "https://river.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/river-data-monitor" },
   { name: "Data Quality Gate", group: "Data", stack: ["JavaScript", "Node.js", "GitHub Actions"], preview: dataQualityPreview, live: "https://data-quality.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/data-quality-gate" },
   { name: "Dispatch Planner", group: "Applications", stack: ["JavaScript", "Scheduling", "Playwright"], preview: dispatchPreview, live: "https://dispatch.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/dispatch-planner" },
-  { name: "Runbook Desk", group: "Applications", stack: ["FastAPI", "TypeScript", "PostgreSQL"], preview: runbookPreview, live: "https://runbook.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/runbook-desk" },
+  { name: "Runbook Desk", group: "Applications", stack: ["FastAPI", "TypeScript", "PostgreSQL"], preview: runbookPreview, live: "https://runbook.artemislab.co.uk/?example=webhook-retries", action: "Read example", source: "https://github.com/s7a7ic-37/runbook-desk" },
   { name: "Access Review Lab", group: "Developer tools", stack: ["JavaScript", "Policy evaluation", "Playwright"], preview: accessPreview, live: "https://access-review.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/access-review-lab" },
   { name: "Webhook Delivery Lab", group: "Developer tools", stack: ["TypeScript", "Queues", "Unit tests"], preview: webhookPreview, live: "https://webhooks.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/webhook-delivery-lab" },
   { name: "Trace Timeline", group: "Developer tools", stack: ["TypeScript", "OpenTelemetry", "File API"], preview: tracePreview, live: "https://traces.artemislab.co.uk/", source: "https://github.com/s7a7ic-37/trace-timeline" },
@@ -74,7 +74,7 @@ export default function Projects() {
               <h3>{project.name}</h3>
               <div className="project-tags">{project.stack.map(tool => <span key={tool}>{tool}</span>)}</div>
               <div className="project-links">
-                <a href={project.live} aria-label={`Open project for ${project.name}`}>Open project ↗</a>
+                <a href={project.live} aria-label={`${project.action ?? "Open project"} for ${project.name}`}>{project.action ?? "Open project"} ↗</a>
                 <a href={project.source} aria-label={`Source for ${project.name}`}>Source ↗</a>
                 {project.api && <a href={project.api} aria-label={`API for ${project.name}`}>API ↗</a>}
                 {caseStudies[project.name] && <a href={caseStudies[project.name]} aria-label={`Case study for ${project.name}`}>Case study ↗</a>}

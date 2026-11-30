@@ -4,9 +4,10 @@ const projectCount = 19;
 
 const evidenceLinks = {
   "offline-work-orders": [
-    ["Offline and sync tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/553183f/tests/flow.spec.js"],
-    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/553183f/tests/upgrade.spec.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46100138327"],
+    ["Offline and sync tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/flow.spec.js"],
+    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/upgrade.spec.js"],
+    ["Workspace clear tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/retire.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46332181567"],
   ],
   "data-quality-gate": [
     ["Validation and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/11d4e47/test/gate.test.js"],
@@ -61,12 +62,12 @@ const evidenceLinks = {
     ["CI gate verification ↗", "https://github.com/s7a7ic-37/release-check/actions/runs/46098816571"],
   ],
   "runbook-desk": [
-    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/tests/test_creation_retries.py"],
-    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/tests/test_workflow.py"],
-    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/frontend/tests/report.test.ts"],
-    ["Startup recovery tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/frontend/tests/browser/workspace.spec.js"],
-    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46330315819"],
-    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/server/main.py"],
+    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5516f3f/tests/test_creation_retries.py"],
+    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5516f3f/tests/test_workflow.py"],
+    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5516f3f/frontend/tests/report.test.ts"],
+    ["Startup recovery tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5516f3f/frontend/tests/browser/workspace.spec.js"],
+    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46333196776"],
+    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5516f3f/server/main.py"],
   ],
   "pure-news": [
     ["Browser search and browsing tests ↗", "https://github.com/s7a7ic-37/pure-news/blob/d6538ca/tests/browser/browsing.spec.js"],
@@ -130,9 +131,13 @@ for (const [slug, title] of [
     expect(response.status()).toBe(200);
     await expect(page.getByRole("heading", {name: title, exact: true})).toBeVisible();
     await expect(page).toHaveTitle(`${title} — project case study`);
+    if (slug === "runbook-desk") {
+      await expect(page.getByRole("link", {name: "Read worked example ↗", exact: true}))
+        .toHaveAttribute("href", "https://runbook.artemislab.co.uk/?example=webhook-retries");
+    }
     await expect(page.getByRole("heading", {name: "Limits and my contribution", exact: true})).toBeVisible();
     const implementations = page.getByRole("link", {name: "View code", exact: false});
-    await expect(implementations).toHaveCount(["pure-news", "runbook-desk"].includes(slug) ? 4 : 3);
+    await expect(implementations).toHaveCount(["offline-work-orders", "pure-news", "runbook-desk"].includes(slug) ? 4 : 3);
     for (const link of await implementations.all()) expect(await link.getAttribute("href")).toMatch(/^https:\/\/github\.com\/s7a7ic-37\//);
     for (const [name, href] of evidenceLinks[slug]) await expect(page.getByRole("link", {name, exact: true})).toHaveAttribute("href", href);
     for (const width of [320, 390, 768, 1280]) {
@@ -160,10 +165,12 @@ test("published project cards link to their demos and source", async ({page}) =>
   const titles = await page.locator(".project-card h3").allTextContents();
   expect(titles).toHaveLength(projectCount);
   for (const name of titles) {
-    for (const action of ["Open project", "Source", "Case study"]) {
+    for (const action of [name === "Runbook Desk" ? "Read example" : "Open project", "Source", "Case study"]) {
       await expect(page.getByRole("link", {name: `${action} for ${name}`, exact: true})).toHaveCount(1);
     }
   }
+  await expect(page.getByRole("link", {name: "Read example for Runbook Desk", exact: true}))
+    .toHaveAttribute("href", "https://runbook.artemislab.co.uk/?example=webhook-retries");
   for (const [name, host, repo] of [
     ["Offline Work Orders", "work-orders", "offline-work-orders"],
     ["Data Quality Gate", "data-quality", "data-quality-gate"],

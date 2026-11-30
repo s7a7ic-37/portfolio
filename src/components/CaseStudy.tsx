@@ -18,7 +18,11 @@ export default function CaseStudy({ project }: { project: CaseStudyKey }) {
         <p className={styles.eyebrow}>Project case study</p>
         <h1>{study.title}</h1><p className={styles.subtitle}>{study.subtitle}</p>
         <p className={styles.stack}>{study.stack}</p>
-        <div className={styles.links}><a href={study.live}>Open project ↗</a><a href={study.source}>Browse source ↗</a></div>
+        <div className={styles.links}>
+          <a href={study.live}>Open project ↗</a>
+          {"readOnlyExample" in study && <a href={study.readOnlyExample}>Read worked example ↗</a>}
+          <a href={study.source}>Browse source ↗</a>
+        </div>
         <section><h2>Overview</h2><p>{study.problem}</p></section>
         <section><h2>How it works</h2><ol className={styles.flow}>{study.flow.map(step => <li key={step}>{step}</li>)}</ol></section>
         <section><h2>A few details</h2>{study.decisions.map(item => <article className={styles.decision} key={item.title}><h3>{item.title}</h3><p>{item.text}</p><a href={sourceLink(item.path)}>View code ↗</a></article>)}</section>
