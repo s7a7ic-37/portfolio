@@ -9,8 +9,8 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46100138327"],
   ],
   "data-quality-gate": [
-    ["Validation and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/937bf69/test/gate.test.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46327765264"],
+    ["Validation and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/11d4e47/test/gate.test.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46329027310"],
   ],
   "dispatch-planner": [
     ["Scheduling tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/84e8fce/tests/planner.test.js"],
@@ -36,10 +36,11 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/trace-timeline/actions/runs/46096045854"],
   ],
   "depot-booking": [
-    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/tests/booking.test.mjs"],
-    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/web/tests/booking.spec.js"],
-    ["PostgreSQL browser check ↗", "https://github.com/s7a7ic-37/depot-booking/blob/6ad72bf/web/tests/live-booking.mjs"],
-    ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46095713716"],
+    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/tests/booking.test.mjs"],
+    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/booking.spec.js"],
+    ["PostgreSQL browser check ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/live-booking.mjs"],
+    ["Conflict recovery tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/conflict-recovery.mjs"],
+    ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46330209719"],
   ],
   "river-data-monitor": [
     ["Import tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/2e5006d/tests/test_monitor.py"],
@@ -60,11 +61,12 @@ const evidenceLinks = {
     ["CI gate verification ↗", "https://github.com/s7a7ic-37/release-check/actions/runs/46098816571"],
   ],
   "runbook-desk": [
-    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/tests/test_creation_retries.py"],
-    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/tests/test_workflow.py"],
-    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/frontend/tests/report.test.ts"],
-    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46098129841"],
-    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/5a3d085/server/main.py"],
+    ["Database retry tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/tests/test_creation_retries.py"],
+    ["Review and deletion tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/tests/test_workflow.py"],
+    ["Handoff snapshot tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/frontend/tests/report.test.ts"],
+    ["Startup recovery tests ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/frontend/tests/browser/workspace.spec.js"],
+    ["CI run with Docker build ↗", "https://github.com/s7a7ic-37/runbook-desk/actions/runs/46330315819"],
+    ["API routes ↗", "https://github.com/s7a7ic-37/runbook-desk/blob/a3aad15/server/main.py"],
   ],
   "pure-news": [
     ["Browser search and browsing tests ↗", "https://github.com/s7a7ic-37/pure-news/blob/d6538ca/tests/browser/browsing.spec.js"],
@@ -155,28 +157,35 @@ for (const [slug, title] of [
 test("published project cards link to their demos and source", async ({page}) => {
   await page.goto("/#projects");
   await expect(page.locator(".project-card h3").first()).toHaveText("Offline Work Orders");
-  for (const [name, host, repo, label] of [
-    ["Offline Work Orders", "work-orders", "offline-work-orders", "Open project"],
-    ["Data Quality Gate", "data-quality", "data-quality-gate", "Open project"],
-    ["Dispatch Planner", "dispatch", "dispatch-planner", "Open project"],
-    ["River Data Monitor", "river", "river-data-monitor", "Open project"],
-    ["Access Review Lab", "access-review", "access-review-lab", "Open project"],
-    ["Depot Booking", "depot-live", "depot-booking", "Open project"],
-    ["Webhook Delivery Lab", "webhooks", "webhook-delivery-lab", "Open project"],
-    ["Trace Timeline", "traces", "trace-timeline", "Open project"],
-    ["Query Plan Lab", "plans", "query-plan-lab", "Open project"],
-    ["Schema Rollout Lab", "migrations", "schema-rollout-lab", "Open project"],
-    ["Grid Demand Lab", "grid", "grid-demand-lab", "Open project"],
-    ["Document Search Lab", "search-lab", "document-search-lab", "Open project"],
-    ["Release Check", "release", "release-check", "Open project"],
+  const titles = await page.locator(".project-card h3").allTextContents();
+  expect(titles).toHaveLength(projectCount);
+  for (const name of titles) {
+    for (const action of ["Open project", "Source", "Case study"]) {
+      await expect(page.getByRole("link", {name: `${action} for ${name}`, exact: true})).toHaveCount(1);
+    }
+  }
+  for (const [name, host, repo] of [
+    ["Offline Work Orders", "work-orders", "offline-work-orders"],
+    ["Data Quality Gate", "data-quality", "data-quality-gate"],
+    ["Dispatch Planner", "dispatch", "dispatch-planner"],
+    ["River Data Monitor", "river", "river-data-monitor"],
+    ["Access Review Lab", "access-review", "access-review-lab"],
+    ["Depot Booking", "depot-live", "depot-booking"],
+    ["Webhook Delivery Lab", "webhooks", "webhook-delivery-lab"],
+    ["Trace Timeline", "traces", "trace-timeline"],
+    ["Query Plan Lab", "plans", "query-plan-lab"],
+    ["Schema Rollout Lab", "migrations", "schema-rollout-lab"],
+    ["Grid Demand Lab", "grid", "grid-demand-lab"],
+    ["Document Search Lab", "search-lab", "document-search-lab"],
+    ["Release Check", "release", "release-check"],
   ]) {
     const card = page.locator(".project-card").filter({has: page.getByRole("heading", {name, exact: true})});
     const image = card.getByRole("img", {name: name + " interface"});
     await expect(image).toBeVisible();
     await image.scrollIntoViewIfNeeded();
     expect(await image.evaluate(async (preview) => { await preview.decode(); return preview.naturalWidth; })).toBeGreaterThan(0);
-    await expect(card.getByRole("link", {name: label + " ↗", exact: true})).toHaveAttribute("href", "https://" + host + ".artemislab.co.uk/");
-    await expect(card.getByRole("link", {name: "Source ↗", exact: true})).toHaveAttribute("href", "https://github.com/s7a7ic-37/" + repo);
+    await expect(card.getByRole("link", {name: `Open project for ${name}`, exact: true})).toHaveAttribute("href", "https://" + host + ".artemislab.co.uk/");
+    await expect(card.getByRole("link", {name: `Source for ${name}`, exact: true})).toHaveAttribute("href", "https://github.com/s7a7ic-37/" + repo);
   }
 });
 
@@ -215,8 +224,7 @@ test("a chosen project filter survives refresh and opening a case study", async 
   await expect(tools).toHaveAttribute("aria-pressed", "true");
   await expect(cards).toHaveCount(7);
 
-  await cards.filter({has: page.getByRole("heading", {name: "Trace Timeline", exact: true})})
-    .getByRole("link", {name: "Case study ↗", exact: true}).click();
+  await page.getByRole("link", {name: "Case study for Trace Timeline", exact: true}).click();
   await expect(page.getByRole("heading", {name: "Trace Timeline", exact: true})).toBeVisible();
   await page.goBack();
   await expect(tools).toHaveAttribute("aria-pressed", "true");

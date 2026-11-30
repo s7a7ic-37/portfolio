@@ -73,7 +73,12 @@ export default function Projects() {
               <a className="project-art" href={project.live} aria-label={`Open ${project.name}`}><img src={project.preview} width="900" height="633" loading="lazy" alt={`${project.name} interface`} /></a>
               <h3>{project.name}</h3>
               <div className="project-tags">{project.stack.map(tool => <span key={tool}>{tool}</span>)}</div>
-              <div className="project-links"><a href={project.live}>Open project ↗</a><a href={project.source}>Source ↗</a>{project.api && <a href={project.api}>API ↗</a>}{caseStudies[project.name] && <a href={caseStudies[project.name]}>Case study ↗</a>}</div>
+              <div className="project-links">
+                <a href={project.live} aria-label={`Open project for ${project.name}`}>Open project ↗</a>
+                <a href={project.source} aria-label={`Source for ${project.name}`}>Source ↗</a>
+                {project.api && <a href={project.api} aria-label={`API for ${project.name}`}>API ↗</a>}
+                {caseStudies[project.name] && <a href={caseStudies[project.name]} aria-label={`Case study for ${project.name}`}>Case study ↗</a>}
+              </div>
             </article>
           ))}
         </div>
