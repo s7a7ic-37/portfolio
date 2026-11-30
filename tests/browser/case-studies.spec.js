@@ -14,10 +14,11 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/data-quality-gate/actions/runs/46459793356"],
   ],
   "dispatch-planner": [
-    ["Scheduling tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/63eec6e/tests/planner.test.js"],
-    ["Plan link validation tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/63eec6e/tests/plan-link.test.js"],
-    ["Browser tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/63eec6e/tests/flow.spec.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/dispatch-planner/actions/runs/46459793740"],
+    ["Scheduling tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/fbde4b4/tests/planner.test.js"],
+    ["Plan link validation tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/fbde4b4/tests/plan-link.test.js"],
+    ["Sample browser tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/fbde4b4/tests/flow.spec.js"],
+    ["Scenario file browser tests ↗", "https://github.com/s7a7ic-37/dispatch-planner/blob/fbde4b4/tests/scenario.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/dispatch-planner/actions/runs/46462873764"],
   ],
   "schema-rollout-lab": [
     ["Rollout tests ↗", "https://github.com/s7a7ic-37/schema-rollout-lab/blob/986f60c/tests/rollout.test.mjs"],
