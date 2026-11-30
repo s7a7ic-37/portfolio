@@ -37,11 +37,11 @@ const evidenceLinks = {
     ["CI run ↗", "https://github.com/s7a7ic-37/trace-timeline/actions/runs/46096045854"],
   ],
   "depot-booking": [
-    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/tests/booking.test.mjs"],
-    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/booking.spec.js"],
-    ["PostgreSQL browser check ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/live-booking.mjs"],
-    ["Conflict recovery tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/04c4e32/web/tests/conflict-recovery.mjs"],
-    ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46330209719"],
+    ["PostgreSQL API tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/75f9421/tests/booking.test.mjs"],
+    ["Mobile booking tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/75f9421/web/tests/booking.spec.js"],
+    ["PostgreSQL browser check ↗", "https://github.com/s7a7ic-37/depot-booking/blob/75f9421/web/tests/live-booking.mjs"],
+    ["Conflict and startup recovery tests ↗", "https://github.com/s7a7ic-37/depot-booking/blob/75f9421/web/tests/conflict-recovery.mjs"],
+    ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46335040939"],
   ],
   "river-data-monitor": [
     ["Import tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/2e5006d/tests/test_monitor.py"],

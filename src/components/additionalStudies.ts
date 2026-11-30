@@ -143,7 +143,7 @@ export const additionalStudies = {
   "depot-booking": {
     title: "Depot Booking",
     subtitle: "Reserve an hour at a loading bay.",
-    revision: "04c4e32",
+    revision: "75f9421",
     stack: "React · ASP.NET Core · PostgreSQL",
     live: "https://depot-live.artemislab.co.uk/",
     source: "https://github.com/s7a7ic-37/depot-booking",
@@ -155,9 +155,9 @@ export const additionalStudies = {
       {title: "Keep a confirmed conflict visible", text: "A failed refresh leaves the known conflict and the draft on screen. The browser offers a refresh without repeating the booking request.", path: "web/src/main.tsx"},
     ],
     proof: "On the hosted site, two tabs tried the same slot. PostgreSQL stored one booking, the other tab showed a conflict, and the one booking remained after reload. This passed at phone and desktop widths.",
-    checks: [{label: "PostgreSQL API tests", path: "tests/booking.test.mjs"}, {label: "Mobile booking tests", path: "web/tests/booking.spec.js"}, {label: "PostgreSQL browser check", path: "web/tests/live-booking.mjs"}, {label: "Conflict recovery tests", path: "web/tests/conflict-recovery.mjs"}, {label: "Docker CI run", path: "https://github.com/s7a7ic-37/depot-booking/actions/runs/46330209719"}],
+    checks: [{label: "PostgreSQL API tests", path: "tests/booking.test.mjs"}, {label: "Mobile booking tests", path: "web/tests/booking.spec.js"}, {label: "PostgreSQL browser check", path: "web/tests/live-booking.mjs"}, {label: "Conflict and startup recovery tests", path: "web/tests/conflict-recovery.mjs"}, {label: "Docker CI run", path: "https://github.com/s7a7ic-37/depot-booking/actions/runs/46335040939"}],
     demo: "Reserve a slot for tomorrow with a fictional reference. Reload to see the saved booking, then cancel it when you’re done.",
-    limits: "Each browser workspace has a separate schedule. The free backend may take time to start.",
+    limits: "Each browser workspace has a separate schedule. The first load can take about a minute while the free backend starts.",
     contribution: "Personal project covering booking rules, database constraints and the schedule interface.",
   },
   "river-data-monitor": {
