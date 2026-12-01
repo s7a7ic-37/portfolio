@@ -4,10 +4,10 @@ const projectCount = 19;
 
 const evidenceLinks = {
   "offline-work-orders": [
-    ["Offline and workspace recovery tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/flow.spec.js"],
-    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/upgrade.spec.js"],
-    ["Workspace clear tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/retire.spec.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46544158912"],
+    ["Offline and workspace recovery tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/98598ec/tests/flow.spec.js"],
+    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/98598ec/tests/upgrade.spec.js"],
+    ["Workspace clear tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/98598ec/tests/retire.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46547609656"],
   ],
   "data-quality-gate": [
     ["Validation, comparison and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/500c81d/test/gate.test.js"],
@@ -46,8 +46,8 @@ const evidenceLinks = {
     ["Docker CI run ↗", "https://github.com/s7a7ic-37/depot-booking/actions/runs/46336100560"],
   ],
   "river-data-monitor": [
-    ["Import tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/2e5006d/tests/test_monitor.py"],
-    ["Report route tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/2e5006d/tests/worker.test.mjs"],
+    ["Import tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/60f8950/tests/test_monitor.py"],
+    ["Report route tests ↗", "https://github.com/s7a7ic-37/river-data-monitor/blob/60f8950/tests/worker.test.mjs"],
     ["Scheduled refresh run ↗", "https://github.com/s7a7ic-37/river-data-monitor/actions/runs/46078872348"],
   ],
   "webhook-delivery-lab": [
