@@ -4,10 +4,10 @@ const projectCount = 19;
 
 const evidenceLinks = {
   "offline-work-orders": [
-    ["Offline and sync tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/flow.spec.js"],
-    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/upgrade.spec.js"],
-    ["Workspace clear tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/f3f7208/tests/retire.spec.js"],
-    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46332181567"],
+    ["Offline and workspace recovery tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/flow.spec.js"],
+    ["Service worker upgrade tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/upgrade.spec.js"],
+    ["Workspace clear tests ↗", "https://github.com/s7a7ic-37/offline-work-orders/blob/a6e8216/tests/retire.spec.js"],
+    ["CI run ↗", "https://github.com/s7a7ic-37/offline-work-orders/actions/runs/46544158912"],
   ],
   "data-quality-gate": [
     ["Validation, comparison and CLI tests ↗", "https://github.com/s7a7ic-37/data-quality-gate/blob/500c81d/test/gate.test.js"],
@@ -136,6 +136,10 @@ for (const [slug, title] of [
     if (slug === "runbook-desk") {
       await expect(page.getByRole("link", {name: "Read worked example ↗", exact: true}))
         .toHaveAttribute("href", "https://runbook.artemislab.co.uk/?example=webhook-retries");
+    }
+    if (slug === "depot-booking") {
+      await expect(page.getByRole("link", {name: "Open browser-only demo ↗", exact: true}))
+        .toHaveAttribute("href", "https://depot.artemislab.co.uk/");
     }
     await expect(page.getByRole("heading", {name: "Limits and my contribution", exact: true})).toBeVisible();
     const implementations = page.getByRole("link", {name: "View code", exact: false});

@@ -20,7 +20,7 @@ export default function CaseStudy({ project }: { project: CaseStudyKey }) {
         <p className={styles.stack}>{study.stack}</p>
         <div className={styles.links}>
           <a href={study.live}>Open project ↗</a>
-          {"readOnlyExample" in study && <a href={study.readOnlyExample}>Read worked example ↗</a>}
+          {"alternateDemo" in study && <a href={study.alternateDemo.href}>{study.alternateDemo.label} ↗</a>}
           <a href={study.source}>Browse source ↗</a>
         </div>
         <section><h2>Overview</h2><p>{study.problem}</p></section>

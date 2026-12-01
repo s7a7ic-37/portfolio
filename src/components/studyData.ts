@@ -8,7 +8,7 @@ export const studies = {
     revision: "7c85ab6",
     stack: "React · TypeScript · FastAPI · PostgreSQL",
     live: "https://runbook.artemislab.co.uk/",
-    readOnlyExample: "https://runbook.artemislab.co.uk/?example=webhook-retries",
+    alternateDemo: {label: "Read worked example", href: "https://runbook.artemislab.co.uk/?example=webhook-retries"},
     source: "https://github.com/s7a7ic-37/runbook-desk",
     problem: "Runbook Desk helps a support agent gather evidence, draft a reply and record a human review. It saves cases and review history to PostgreSQL; the demo does not send messages or run procedures.",
     flow: ["Enter a support case", "Choose reference procedures", "Review and edit the draft", "Save the decision"],
